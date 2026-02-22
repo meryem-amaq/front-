@@ -487,7 +487,7 @@ export default function Login() {
 
                 <h1 className="login-headline">
                   Bienvenue au<br />
-                  <span className="login-headline-accent">Makerspace IDS</span>
+                  <span className="login-headline-accent">Fablab IDS</span>
                 </h1>
 
                 <p className="login-subline">

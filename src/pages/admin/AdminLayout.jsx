@@ -265,12 +265,7 @@ export default function AdminLayout({ title, subtitle, children }) {
         </nav>
 
         {/* Paramètres en bas */}
-        <div style={S.sidebarBottom}>
-          <div style={S.settingsRow} onClick={() => navigate("/admin/settings")}>
-            <Settings size={16} />
-            <span>Paramètres</span>
-          </div>
-        </div>
+   
       </aside>
 
       {/* ── Main ─────────────────────────────────────────── */}

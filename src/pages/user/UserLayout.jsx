@@ -154,7 +154,7 @@ export default function UserLayout({ title, subtitle, children }) {
         <div style={S.brand}>
           <div style={S.brandIcon}>🤖</div>
           <div>
-            <div style={S.brandTitle}>FabLab</div>
+            <div style={S.brandTitle}>FabLab IDS</div>
             <div style={S.brandSub}>Espace membre</div>
           </div>
         </div>
@@ -184,12 +184,7 @@ export default function UserLayout({ title, subtitle, children }) {
           })}
         </nav>
 
-        <div style={S.sidebarBottom}>
-          <div style={S.settingsRow} onClick={() => navigate("/user/settings")}>
-            <Settings size={16} />
-            <span>Paramètres</span>
-          </div>
-        </div>
+       
       </aside>
 
       {/* ── Main ─────────────────────────────────────────── */}
