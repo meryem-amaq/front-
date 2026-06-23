@@ -6,7 +6,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "https://fablab.ids.org.ma/backoffice",
+        target: "fablab.ids.org.ma/backoffice",
         changeOrigin: true,
         secure: false,
       },

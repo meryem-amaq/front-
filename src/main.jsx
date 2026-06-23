@@ -6,21 +6,13 @@ import Login from "./pages/Login.jsx";
 import NotAuthorized from "./pages/NotAuthorized.jsx";
 
 import ChatBot from "./components/ChatBot.jsx";
-
 import PrivateRoute from "./components/PrivateRoute.jsx";
 import AdminRoute from "./components/AdminRoute.jsx";
+import UserRealisations from "./pages/user/UserRealisations.jsx";
+import MyProfile from "./pages/account/MyProfile.jsx";
 
-import AdminDashboard from "./pages/admin/AdminDashboard.jsx";
-import AdminUsers from "./pages/admin/AdminUsers.jsx";
-import AdminMachines from "./pages/admin/AdminMachines.jsx";
-import AdminTickets from "./pages/admin/AdminTickets.jsx";
-import AdminAttendances from "./pages/admin/AdminAttendances.jsx";
-import AdminWorkshop from "./pages/admin/AdminWorkshop.jsx";
-import AdminVIDEO from "./pages/admin/AdminVIDEO.jsx";
-import AdminService from "./pages/admin/AdminService.jsx";
-import AdminPresence from   "./pages/admin/AdminPrésence.jsx";
-
-
+import UserChat from "./pages/user/UserChat.jsx";
+import UserPages from "./pages/user/UserPages.jsx";
 import UserDashboard from "./pages/user/UserDashboard.jsx";
 import UserPlanning from "./pages/user/UserPlanning.jsx";
 import UserReservations from "./pages/user/UserReservations.jsx";
@@ -29,16 +21,32 @@ import UserAttendances from "./pages/user/UserAttendances.jsx";
 import Workshop from "./pages/user/Workshop.jsx";
 import VIDEO from "./pages/user/VIDEO.jsx";
 import UserService from "./pages/user/UserService.jsx";
-//import Workshop from "./pages/user/VIDEO.jsx";
-        //import ChatBot from "./components/ChatBot.jsx";
+import UserPageDetail from "./pages/user/UserPageDetail.jsx";
+import AdminRealisations from "./pages/admin/AdminRealisations.jsx";
+import AdminDashboard from "./pages/admin/AdminDashboard.jsx";
+import AdminUsers from "./pages/admin/AdminUsers.jsx";
+import AdminMachines from "./pages/admin/AdminMachines.jsx";
+import AdminTickets from "./pages/admin/AdminTickets.jsx";
+import AdminAttendances from "./pages/admin/AdminAttendances.jsx";
+import AdminWorkshop from "./pages/admin/AdminWorkshop.jsx";
+import AdminFormations from "./pages/admin/AdminFormations.jsx";
+import UserFormations from "./pages/user/UserFormations.jsx";
+import AdminVIDEO from "./pages/admin/AdminVIDEO.jsx";
+import AdminService from "./pages/admin/AdminService.jsx";
+import AdminPresence from "./pages/admin/AdminPrésence.jsx";
+import AdminCmsAccess from "./pages/admin/AdminCmsAccess";
+import AdminChatList from "./pages/admin/AdminChatList.jsx";
+import AdminChatShow from "./pages/admin/AdminChatShow.jsx";
+
+import ScanGrandFablab from "./pages/ScanGrandFablab.jsx";
+import AdminFablabPresence from "./pages/admin/AdminFablabPresence.jsx";
+import AdminFablabQr from "./pages/admin/AdminFablabQr.jsx";
 
 function ChatBotWrapper() {
   const location = useLocation();
 
-  // cacher sur la page login "/"
   if (location.pathname === "/") return null;
 
-  // cacher si pas connecté
   const token = localStorage.getItem("token");
   if (!token) return null;
 
@@ -48,14 +56,20 @@ function ChatBotWrapper() {
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>
-<ChatBotWrapper />
-      <Routes>
+      <ChatBotWrapper />
 
-        {/* Public */}
+      <Routes>
         <Route path="/" element={<Login />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/not-authorized" element={<NotAuthorized />} />
 
-        {/* USER */}
+      
+
+  
+
+<Route path="/scan/grand-fablab/:token" element={<ScanGrandFablab />} />
+
+
         <Route
           path="/user"
           element={
@@ -89,6 +103,30 @@ ReactDOM.createRoot(document.getElementById("root")).render(
           }
         />
         <Route
+          path="/user/pages"
+          element={
+            <PrivateRoute>
+              <UserPages />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/user/pages/:slug"
+          element={
+            <PrivateRoute>
+              <UserPageDetail />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/user/chat"
+          element={
+            <PrivateRoute>
+              <UserChat />
+            </PrivateRoute>
+          }
+        />
+        <Route
           path="/user/attendances"
           element={
             <PrivateRoute>
@@ -96,40 +134,55 @@ ReactDOM.createRoot(document.getElementById("root")).render(
             </PrivateRoute>
           }
         />
-<Route
-  path="/user/workshop"
+        <Route
+          path="/user/me"
+          element={
+            <PrivateRoute>
+              <MyProfile />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/user/workshop"
+          element={
+            <PrivateRoute>
+              <Workshop />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/user/formations"
+          element={
+            <PrivateRoute>
+              <UserFormations />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/user/video"
+          element={
+            <PrivateRoute>
+              <VIDEO />
+            </PrivateRoute>
+          }
+        />
+        <Route
+  path="/user/realisations"
   element={
     <PrivateRoute>
-      <Workshop />
+      <UserRealisations />
     </PrivateRoute>
   }
 />
+        <Route
+          path="/user/service"
+          element={
+            <PrivateRoute>
+              <UserService />
+            </PrivateRoute>
+          }
+        />
 
-
-
-<Route
-  path="/user/VIDEO"
-  element={
-    <PrivateRoute>
-      <VIDEO />
-    </PrivateRoute>
-  }
-/>
-
-<Route
-  path="/user/Service"
-  element={
-    <PrivateRoute>
-      <UserService />
-    </PrivateRoute>
-  }
-/>
-
-
-
- 
-
-        {/* ADMIN */}
         <Route
           path="/admin"
           element={
@@ -170,44 +223,103 @@ ReactDOM.createRoot(document.getElementById("root")).render(
             </AdminRoute>
           }
         />
-
         <Route
-  path="/admin/workshop"
+          path="/admin/workshop"
+          element={
+            <AdminRoute>
+              <AdminWorkshop />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/formations"
+          element={
+            <AdminRoute>
+              <AdminFormations />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/chat"
+          element={
+            <AdminRoute>
+              <AdminChatList />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/chat/:id"
+          element={
+            <AdminRoute>
+              <AdminChatShow />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/video"
+          element={
+            <AdminRoute>
+              <AdminVIDEO />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/me"
+          element={
+            <AdminRoute>
+              <MyProfile />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/service"
+          element={
+            <AdminRoute>
+              <AdminService />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/presence"
+          element={
+            <AdminRoute>
+              <AdminPresence />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/fablab-presence"
+          element={
+            <AdminRoute>
+              <AdminFablabPresence />
+            </AdminRoute>
+          }
+        />
+        <Route
+  path="/admin/realisations"
   element={
     <AdminRoute>
-      <AdminWorkshop />
+      <AdminRealisations />
     </AdminRoute>
   }
 />
+        <Route
+          path="/admin/fablab-qr"
+          element={
+            <AdminRoute>
+              <AdminFablabQr />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/cms"
+          element={
+            <AdminRoute>
+              <AdminCmsAccess />
+            </AdminRoute>
+          }
+        />
 
-<Route
-  path="/admin/video"
-  element={
-    <AdminRoute>
-      <AdminVIDEO />
-    </AdminRoute>
-  }
-/>
-
-   <Route
-  path="/admin/service"
-  element={
-    <AdminRoute>
-      <AdminService/>
-    </AdminRoute>
-  }
-/>          
-
-   <Route
-  path="/admin/presence"
-  element={
-    <AdminRoute>
-      <AdminPresence/>
-    </AdminRoute>
-  }
-/>
-        
-        {/* fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
